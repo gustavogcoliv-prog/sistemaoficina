@@ -1,13 +1,13 @@
 package com.grupo54.autorepairshopsystem
 
+import com.grupo54.autorepairshopsystem.integration.IntegrationTest
 import org.junit.jupiter.api.Test
-import org.springframework.boot.test.context.SpringBootTest
 
-@SpringBootTest
+@IntegrationTest
 class SistemaoficinaApplicationTests {
 
-	@Test
-	fun contextLoads() {
-	}
+    @Test
+    fun contextLoads() {
+    }
 
 }
