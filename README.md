@@ -115,6 +115,13 @@ Execute `make help` (ou apenas `make`) para listar todos os atalhos:
 | `make test-all` | Executa testes unitários e de integração |
 | `make clean` | Limpa os artefatos de build |
 
+## Documentação da API (Swagger)
+
+Com a aplicação rodando (`docker compose up --build` ou `./gradlew bootRun`):
+
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- OpenAPI (JSON): http://localhost:8080/v3/api-docs
+
 ## Fluxo de especificação (OpenSpec)
 
 O projeto usa [OpenSpec](https://github.com/Fission-AI/OpenSpec) para planejar e versionar especificações antes da implementação. A configuração fica em `openspec/config.yaml` e as skills dos agentes já estão versionadas no repositório em `.agents/skills/` (Antigravity, Gemini CLI e Cursor) e `.claude/skills/` (Claude Code).
