@@ -1,0 +1,36 @@
+schema: spec-driven
+
+context: |
+  Idioma dos artefatos OpenSpec: Português (PT-BR).
+  Arquitetura: Onion Architecture, conforme `docs/arquitetura/estrutura-onion.md` e `docs/arquitetura/decisoes-arquiteturais.md` (domínio em Kotlin puro sem anotações Spring/JPA; entidades JPA e implementações de repositório na infraestrutura).
+  Testes e banco: rodar testes com `./gradlew test`, manter cobertura >= 80% nos domínios críticos (testes unitários de domínio sem contexto Spring) e fazer alterações de schema via migrations Liquibase.
+rules:
+  tasks:
+    - Organizar o tasks.md em subsets pequenos e revisáveis (ex.: Domínio, Migration/Infra, Aplicação, Web/Swagger, Documentação) para facilitar code review incremental.
+    - Cada subset deve incluir seus próprios testes (unitários para domain/application; @IntegrationTest para infra/web), nunca deixando testes apenas para o final.
+
+operations:
+  apply:
+    guidance:
+      - Permitir implementar um subset por vez quando solicitado, rodando os testes correspondentes ao concluir cada subset.
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

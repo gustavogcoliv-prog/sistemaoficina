@@ -114,3 +114,33 @@ Execute `make help` (ou apenas `make`) para listar todos os atalhos:
 | `make test-integration` | Executa os testes de integração (Postgres 16 via Testcontainers) |
 | `make test-all` | Executa testes unitários e de integração |
 | `make clean` | Limpa os artefatos de build |
+
+## Fluxo de especificação (OpenSpec)
+
+O projeto usa [OpenSpec](https://github.com/Fission-AI/OpenSpec) para planejar e versionar especificações antes da implementação. A configuração fica em `openspec/config.yaml` e as skills dos agentes já estão versionadas no repositório em `.agents/skills/` (Antigravity, Gemini CLI e Cursor) e `.claude/skills/` (Claude Code).
+
+### Fluxo básico
+
+1. **Explorar (`explore`)** — pensar na solução, investigar o código e tirar dúvidas de requisitos sem alterar arquivos:
+   ```text
+   openspec explore <tema ou dúvida>
+   ```
+   *(ou via slash command `/openspec-explore`, dependendo do agente)*
+
+2. **Propor (`propose`)** — cria uma nova mudança em `openspec/changes/<nome>/` com `proposal.md`, `design.md`, deltas em `specs/` e o checklist `tasks.md`:
+   ```text
+   openspec propose <descrição da feature ou mudança>
+   ```
+   *(ou `/openspec-propose`)*
+
+3. **Implementar (`apply`)** — executa as tarefas do `tasks.md` da mudança ativa e marca cada item conforme avança:
+   ```text
+   openspec apply <nome-da-mudanca>
+   ```
+   *(ou `/openspec-apply-change`)*
+
+4. **Arquivar (`archive`)** — finaliza a mudança após a implementação, consolidando os deltas em `openspec/specs/` e movendo a mudança para o histórico:
+   ```text
+   openspec archive <nome-da-mudanca>
+   ```
+   *(ou `/openspec-archive-change`)*
